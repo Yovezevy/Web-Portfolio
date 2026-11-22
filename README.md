@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# Web-Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Fungsi
+Situs web portofolio pribadi interaktif untuk menampilkan informasi profil, daftar proyek, keahlian teknis, dan tautan kontak.
 
-Currently, two official plugins are available:
+## Bahasa dan Stack
+React 19, TypeScript, Tailwind CSS, Vite, Three.js, GSAP, Lenis
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cara Build dan Menjalankan
+Pasang dependensi:
+npm install
 
-## React Compiler
+Jalankan server pengembangan lokal:
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Kompilasi berkas untuk rilis produksi:
+npm run build
 
-## Expanding the Oxlint configuration
+Jalankan pratinjau hasil build produksi:
+npm run preview
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Fitur Utama
+- Halaman beranda dengan visual 3D interaktif menggunakan Three.js dan GSAP.
+- Pengguliran halaman halus menggunakan pustaka Lenis.
+- Rute halaman navigasi menggunakan React Router.
+- Tata letak responsif menggunakan Tailwind CSS.
+- Pemeriksaan kualitas kode menggunakan Oxlint.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Status
+Masih dikembangkan
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Lisensi
+MIT
