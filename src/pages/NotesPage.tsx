@@ -68,9 +68,13 @@ export const NotesPage: React.FC = () => {
           </div>
           <h1 className="font-display font-light text-5xl sm:text-6xl md:text-8xl uppercase text-[#f2f2ee] tracking-tight leading-[0.9]">
             <KineticText>{tx('RFC FIELD NOTES', 'CATATAN LAPANGAN')}</KineticText>{' '}
-            <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-[#f2f2ee]">
-              <KineticText delay={0.12}>&amp; WRITEUPS</KineticText>
-            </span>
+            <KineticText
+              delay={0.12}
+              className="font-extrabold"
+              wordClassName="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-[#f2f2ee]"
+            >
+              &amp; WRITEUPS
+            </KineticText>
           </h1>
           <p className="mt-4 font-sans text-base text-[#8a8a86] max-w-2xl leading-relaxed">
             {tx(

@@ -41,9 +41,13 @@ export const ProjectsPage: React.FC = () => {
           </span>
           <h1 className="font-display font-light text-6xl md:text-8xl uppercase text-[#f2f2ee] tracking-tight">
             <KineticText>PROJECT INDEX</KineticText> <br />
-            <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#f2f2ee] via-blue-300 to-[#8a8a86]">
-              <KineticText delay={0.15}>&amp; CASE STUDIES</KineticText>
-            </span>
+            <KineticText
+              delay={0.15}
+              className="font-extrabold"
+              wordClassName="text-transparent bg-clip-text bg-gradient-to-r from-[#f2f2ee] via-blue-300 to-[#8a8a86]"
+            >
+              &amp; CASE STUDIES
+            </KineticText>
           </h1>
           <p className="mt-4 font-sans text-base text-[#8a8a86] max-w-2xl leading-relaxed">
             Every system built end-to-end, ranging from multi-tenant datacenter telemetry to high-performance web applications.
@@ -77,7 +81,7 @@ export const ProjectsPage: React.FC = () => {
               placeholder="Search protocol or tech (e.g. BGP, React)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-[#0f0f0f] border border-[rgba(242,242,238,0.1)] focus:border-blue-400 pl-9 pr-4 py-2 rounded text-xs text-[#f2f2ee] outline-none w-full md:w-72 font-mono transition-colors"
+              className="bg-[#0f0f0f] border border-[rgba(242,242,238,0.1)] focus:border-blue-400 pl-9 pr-4 py-2 rounded text-xs text-[#f2f2ee] outline-none w-full md:w-80 font-mono transition-colors"
             />
           </div>
         </div>

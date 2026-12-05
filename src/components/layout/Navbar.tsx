@@ -59,13 +59,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-4 xl:gap-8">
         {/* Left: Logo / Monogram */}
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link to="/" className="flex items-center gap-3 group shrink-0 whitespace-nowrap">
           <span className="font-display text-2xl tracking-wider text-[#f2f2ee] font-bold group-hover:text-blue-400 transition-colors">
             <ScrambleText>NET//DEV</ScrambleText>
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] tracking-widest bg-[rgba(242,242,238,0.05)] border border-[rgba(242,242,238,0.1)] text-[#8a8a86]">
+          <span className="hidden xl:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] tracking-widest bg-[rgba(242,242,238,0.05)] border border-[rgba(242,242,238,0.1)] text-[#8a8a86] whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
             <span>{t('navOnline')}</span>
             <span className="text-[#52524e]">•</span>
@@ -74,14 +74,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
         </Link>
 
         {/* Center: Desktop Route Links */}
-        <div className="hidden lg:flex items-center gap-7 text-xs tracking-widest text-[#8a8a86]">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-[11px] xl:text-xs tracking-widest text-[#8a8a86] whitespace-nowrap shrink-0">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.to;
             return (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`transition-colors relative py-1 ${
+                className={`transition-colors relative py-1 whitespace-nowrap ${
                   isActive ? 'text-[#f2f2ee] font-bold' : 'hover:text-[#f2f2ee]'
                 } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:bg-blue-400 after:transition-all after:duration-300 ${
                   isActive ? 'after:w-full' : 'after:w-0 hover:after:w-full'
@@ -94,12 +94,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
         </div>
 
         {/* Right: Actions with Distinct Divider & Spacing */}
-        <div className="flex items-center gap-2.5 lg:ml-8 lg:pl-6 lg:border-l lg:border-[rgba(242,242,238,0.12)]">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap lg:ml-2 lg:pl-4 xl:pl-6 lg:border-l lg:border-[rgba(242,242,238,0.12)]">
           {/* Command Palette Button (Ctrl+K) */}
           {onOpenCommandPalette && (
             <button
               onClick={onOpenCommandPalette}
-              className="hidden sm:flex items-center gap-2 px-2.5 py-1 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee] group"
+              className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee] group whitespace-nowrap"
               title="Open Command Palette (Ctrl+K)"
             >
               <Search className="w-3.5 h-3.5 text-blue-400 group-hover:text-[#050505] transition-colors" />
@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
           <button
             type="button"
             onClick={toggleSound}
-            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs border transition-all rounded ${
+            className={`flex items-center justify-center px-2 py-1.5 text-xs border transition-all rounded whitespace-nowrap ${
               soundEnabled
                 ? 'border-blue-400/60 bg-blue-500/15 text-blue-300'
                 : 'border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] text-[#8a8a86] hover:text-[#f2f2ee]'
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
           {/* Language Switcher Pill (EN / ID) */}
           <button
             onClick={toggleLanguage}
-            className="flex items-center gap-1.5 px-2.5 py-1 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee]"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee] whitespace-nowrap"
             title="Toggle Language (EN / ID)"
           >
             <Languages className="w-3.5 h-3.5 text-blue-400" />
@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
           {onOpenTerminal && (
             <button
               onClick={onOpenTerminal}
-              className="flex items-center gap-1.5 px-2.5 py-1 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee]"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee] whitespace-nowrap"
               title="Open Terminal"
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -150,14 +150,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
 
           {/* Invert Mode Easter Egg Toggle */}
           <button
+            type="button"
             onClick={toggleNegativeMode}
-            className="flex items-center gap-1.5 px-2.5 py-1 text-xs border border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] transition-all rounded text-[#8a8a86] hover:border-[#f2f2ee]"
-            title="Toggle Negative Mode Easter Egg"
+            className={`flex items-center justify-center px-2 py-1.5 text-xs border transition-all rounded whitespace-nowrap ${
+              isInverted
+                ? 'border-blue-400/60 bg-blue-500/15 text-blue-300'
+                : 'border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] text-[#8a8a86] hover:bg-[#f2f2ee] hover:text-[#050505] hover:border-[#f2f2ee]'
+            }`}
+            title={isInverted ? 'Invert Mode: ON (Click to disable)' : 'Invert Mode: OFF (Click to invert palette)'}
+            aria-label={isInverted ? 'Disable Invert Mode' : 'Enable Invert Mode'}
           >
-            {isInverted ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline text-[11px] font-mono">
-              {isInverted ? 'INVERT: ON' : 'INVERT: OFF'}
-            </span>
+            {isInverted ? <EyeOff className="w-3.5 h-3.5 text-blue-400" /> : <Eye className="w-3.5 h-3.5" />}
           </button>
 
           {/* Mobile Menu Toggle */}

@@ -11,11 +11,11 @@ interface Translations {
 
 export const translations: Translations = {
   // Navigation
-  navOverview: { en: '01 // OVERVIEW', id: '01 // BERANDA' },
-  navProjects: { en: '02 // PROJECTS', id: '02 // PROYEK' },
-  navLab: { en: '03 // THE LAB', id: '03 // LAB' },
-  navNotes: { en: '04 // NOTES', id: '04 // CATATAN' },
-  navCv: { en: '05 // CV', id: '05 // CV' },
+  navOverview: { en: '01 OVERVIEW', id: '01 BERANDA' },
+  navProjects: { en: '02 PROJECTS', id: '02 PROYEK' },
+  navLab: { en: '03 LAB', id: '03 LAB' },
+  navNotes: { en: '04 NOTES', id: '04 CATATAN' },
+  navCv: { en: '05 CV', id: '05 CV' },
   navOnline: { en: 'ONLINE', id: 'AKTIF' },
 
   // Hero

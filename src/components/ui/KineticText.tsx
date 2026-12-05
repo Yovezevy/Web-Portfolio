@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 interface KineticTextProps {
   children: string;
   className?: string;
+  wordClassName?: string;
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'span';
   delay?: number;
   stagger?: number;
@@ -11,6 +12,7 @@ interface KineticTextProps {
 export const KineticText: React.FC<KineticTextProps> = ({
   children,
   className = '',
+  wordClassName = '',
   as: Component = 'span',
   delay = 0,
   stagger = 0.04,
@@ -47,7 +49,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
       {words.map((word, wordIndex) => (
         <span key={wordIndex} className="inline-block overflow-hidden py-1">
           <span
-            className="inline-block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className={`inline-block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${wordClassName}`}
             style={{
               transform: isVisible ? 'translateY(0%)' : 'translateY(115%)',
               transitionDelay: `${delay + wordIndex * stagger}s`,

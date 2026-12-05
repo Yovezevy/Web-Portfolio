@@ -57,9 +57,13 @@ export const LabPage: React.FC<LabPageProps> = ({ onOpenTerminal }) => {
           </div>
           <h1 className="font-display font-light text-6xl md:text-8xl uppercase text-[#f2f2ee] tracking-tight">
             <KineticText>THE SITE, TAKEN</KineticText> <br />
-            <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-[#f2f2ee]">
-              <KineticText delay={0.15}>APART PIECE BY PIECE</KineticText>
-            </span>
+            <KineticText
+              delay={0.15}
+              className="font-extrabold"
+              wordClassName="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-[#f2f2ee]"
+            >
+              APART PIECE BY PIECE
+            </KineticText>
           </h1>
           <p className="mt-4 font-sans text-base text-[#8a8a86] max-w-2xl leading-relaxed">
             Every component of this portfolio analyzed openly: why it was built, how it routes packets or renders shaders, and an honest verdict on its real-world performance.
