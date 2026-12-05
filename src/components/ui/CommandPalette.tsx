@@ -11,11 +11,15 @@ import {
   Check,
   BookOpen,
   Server,
-  Layers
+  Layers,
+  FileText,
+  Volume2,
+  Flag,
 } from 'lucide-react';
 import { projectsData } from '../../data/projects';
 import { profileData } from '../../data/profile';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSound } from '../../context/SoundContext';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -43,6 +47,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { lang, setLang } = useLanguage();
+  const { soundEnabled, toggleSound } = useSound();
 
   useEffect(() => {
     if (isOpen) {
@@ -99,10 +104,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'page-lab',
       category: 'PAGES',
-      title: 'The Lab & Experiments',
-      subtitle: 'Topology visualizer, component dissections & ping diagnostics',
+      title: 'The Lab & Simulators',
+      subtitle: 'Dual-ISP Failover Sim, MikroTik/Cisco Config Gen, CIDR Calculator',
       icon: Terminal,
       action: () => { navigate('/lab'); onClose(); },
+    },
+    {
+      id: 'page-notes',
+      category: 'PAGES',
+      title: 'Engineering Notes & CTF Writeups',
+      subtitle: 'BGP/OSPF blueprints, Wazuh SIEM & Compfest CTF forensics',
+      icon: FileText,
+      action: () => { navigate('/notes'); onClose(); },
     },
     {
       id: 'page-cv',
@@ -169,10 +182,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'action-cli',
       category: 'ACTIONS',
-      title: 'Launch Interactive CLI Terminal',
-      subtitle: 'Access pseudo-bash shell (ping, traceroute, status)',
+      title: 'Launch Assistant / CLI Terminal',
+      subtitle: 'Quick-Ask Recruiter Q&A, pseudo-bash & Mini CTF challenge',
       icon: Terminal,
       action: () => { onClose(); onOpenTerminal(); },
+    },
+    {
+      id: 'action-ctf',
+      category: 'ACTIONS',
+      title: 'Play Mini Packet Forensics CTF Challenge',
+      subtitle: 'Open terminal and run ctf to inspect bgp_alert.pcap',
+      icon: Flag,
+      action: () => { onClose(); onOpenTerminal(); },
+    },
+    {
+      id: 'action-sound',
+      category: 'ACTIONS',
+      title: soundEnabled ? 'Mute Tactical HUD Sound' : 'Enable Tactical HUD Sound',
+      subtitle: 'Synthesized Web Audio micro-feedback (0 KB)',
+      icon: Volume2,
+      action: () => { toggleSound(); onClose(); },
     },
     {
       id: 'action-lang',

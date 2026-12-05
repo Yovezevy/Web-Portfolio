@@ -6,6 +6,7 @@ import { Shield, Network, BookOpen } from 'lucide-react';
 import { ProximityText } from '../ui/ProximityText';
 import { RevealWrapper } from '../ui/RevealWrapper';
 import { MaskedHeading } from '../ui/MaskedHeading';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface Pillar {
   number: string;
@@ -19,14 +20,18 @@ interface Pillar {
 }
 
 export const RadialWarpShowcase: React.FC = () => {
+  const { tx } = useLanguage();
+
   const pillars: Pillar[] = [
     {
       number: '#01',
       category: 'NETWORK INFRASTRUCTURE',
       tag: 'FIBER-OPTIC DATA WARP // TOPOLOGY',
-      title: 'Core Routing & Multi-WAN Failover',
-      description:
+      title: tx('Core Routing & Multi-WAN Failover', 'Core Routing & Failover Multi-WAN'),
+      description: tx(
         'Enterprise BGP Route Reflectors, Multi-Area OSPF backbones, and MikroTik recursive failover routing engineered with hierarchical Queue Tree QoS for zero-downtime campus continuity.',
+        'BGP Route Reflector enterprise, backbone OSPF Multi-Area, serta recursive failover MikroTik dengan Queue Tree QoS hierarkis untuk kontinuitas jaringan tanpa downtime.'
+      ),
       technologies: ['Cisco BGP', 'OSPF Multi-Area', 'MikroTik RouterOS', 'Queue Tree QoS', 'HSRP / VRRP'],
       icon: Network,
       visualComponent: <RadialWarpCanvas />,
@@ -35,9 +40,11 @@ export const RadialWarpShowcase: React.FC = () => {
       number: '#02',
       category: 'CYBERSECURITY & THREAT MONITORING',
       tag: 'SIEM TELEMETRY // RIDGE SCAN',
-      title: 'Fortinet Fabric & Wazuh SIEM Intelligence',
-      description:
+      title: tx('Fortinet Fabric & Wazuh SIEM Intelligence', 'Keamanan Fortinet & Wazuh SIEM'),
+      description: tx(
         'FortiGate enterprise UTM firewall policies, High Availability (HA) clusters, and automated security event telemetry through Wazuh SIEM deployed on Windows Server for real-time anomaly isolation.',
+        'Kebijakan firewall UTM FortiGate, cluster High Availability (HA), serta telemetri kejadian keamanan otomatis lewat Wazuh SIEM pada Windows Server untuk isolasi anomali secara real-time.'
+      ),
       technologies: ['Fortinet FortiGate', 'Wazuh SIEM', 'Security Fabric', 'IPsec & SSL VPN', 'CTF Rank 6'],
       icon: Shield,
       visualComponent: <RidgeLinesCanvas />,
@@ -46,9 +53,11 @@ export const RadialWarpShowcase: React.FC = () => {
       number: '#03',
       category: 'TECHNICAL AUTHORING & SYSTEMS',
       tag: 'GLOBAL CLOUD MESH // 5 TEXTBOOKS',
-      title: '5 Published Textbooks & Cloud Systems',
-      description:
+      title: tx('5 Published Textbooks & Cloud Systems', '5 Buku Teknis Terbit & Sistem Cloud'),
+      description: tx(
         'Author of 5 comprehensive technical textbooks (Cisco CCNP/CCNA, MikroTik MTCRE/MTCNA, AWS Cloud) totaling 772 pages, coupled with virtualized Linux mail servers and Google Cloud Platform (#JuaraGCP).',
+        'Penulis 5 buku teknis komprehensif (Cisco CCNP/CCNA, MikroTik MTCRE/MTCNA, AWS Cloud) berjumlah total 772 halaman, dilengkapi virtualisasi mail server Linux & Google Cloud Platform (#JuaraGCP).'
+      ),
       technologies: ['CCNP (254 Pages)', 'CCNA (117 Pages)', 'MTCNA (199 Pages)', 'MTCRE (77 Pages)', 'AWS & GCP'],
       icon: BookOpen,
       visualComponent: <HalftoneGlobeCanvas />,

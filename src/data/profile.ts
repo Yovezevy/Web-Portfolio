@@ -23,7 +23,7 @@ export const profileData: ProfileData = {
   socials: [
     { label: "INSTAGRAM", url: "https://www.instagram.com/blog_etc22/", iconName: "Instagram" },
     { label: "LINKEDIN", url: "https://linkedin.com", iconName: "Linkedin" },
-    { label: "GITHUB", url: "https://github.com", iconName: "Github" },
+    { label: "GITHUB", url: "https://github.com/Yovezevy", iconName: "Github" },
     { label: "EMAIL", url: "mailto:sann252101@gmail.com", iconName: "Mail" }
   ],
   email: "sann252101@gmail.com"

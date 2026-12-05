@@ -3,12 +3,14 @@ import { Award, ArrowUpRight, FileCheck, CheckCircle2 } from 'lucide-react';
 import { certificatesData } from '../../data/certificates';
 import type { Certificate } from '../../data/certificates';
 import { MaskedHeading } from '../ui/MaskedHeading';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface CertificatesSectionProps {
   onSelectCertificate: (cert: Certificate) => void;
 }
 
 export const CertificatesSection: React.FC<CertificatesSectionProps> = ({ onSelectCertificate }) => {
+  const { t } = useLanguage();
   return (
     <section id="certifications" className="relative py-24 px-6 md:px-12 border-b border-[rgba(242,242,238,0.1)] bg-[#050505] font-mono select-none">
       {/* Background Subtle Radial Lighting Gradient (Matching Reference Aesthetic) */}
@@ -21,16 +23,16 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({ onSele
           <div>
             <div className="flex items-center gap-2 text-xs tracking-widest uppercase text-blue-400 mb-3">
               <Award className="w-4 h-4" />
-              <span>05 // INDUSTRY CERTIFICATIONS &amp; LICENSES</span>
+              <span>{t('certTag')}</span>
             </div>
             <MaskedHeading
               as="h2"
               className="font-display font-light text-5xl md:text-7xl uppercase text-[#f2f2ee] tracking-tight block"
             >
-              VERIFIED CREDENTIALS
+              {t('certTitle1')}
             </MaskedHeading>
             <div className="font-display font-extrabold text-5xl md:text-7xl uppercase text-transparent bg-clip-text bg-gradient-to-r from-[#f2f2ee] via-blue-300 to-[#8a8a86] tracking-tight">
-              &amp; ENGINEERING LICENSES
+              {t('certTitle2')}
             </div>
           </div>
 
@@ -39,7 +41,7 @@ export const CertificatesSection: React.FC<CertificatesSectionProps> = ({ onSele
               LICENSES · 0{certificatesData.length}
             </span>
             <span className="text-[11px] text-[#52524e]">
-              CLICK ANY CERTIFICATE FOR OFFICIAL VERIFICATION
+              {t('certHint')}
             </span>
           </div>
         </div>

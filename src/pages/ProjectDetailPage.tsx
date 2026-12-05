@@ -12,6 +12,7 @@ import {
 import { projectsData } from '../data/projects';
 import { KineticText } from '../components/ui/KineticText';
 import { RevealWrapper } from '../components/ui/RevealWrapper';
+import { ProjectBlueprintViewer } from '../components/ui/ProjectBlueprintViewer';
 
 export const ProjectDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -155,6 +156,10 @@ export const ProjectDetailPage: React.FC = () => {
         )}
 
         {/* Architecture & Topology Blueprint */}
+        <RevealWrapper delay={0.12}>
+          <ProjectBlueprintViewer projectId={project.id} />
+        </RevealWrapper>
+
         {caseStudy && (
           <RevealWrapper delay={0.15}>
             <div className="mb-16 p-8 md:p-10 bg-[#0d0d0d] border border-[rgba(242,242,238,0.1)] rounded-lg font-mono">

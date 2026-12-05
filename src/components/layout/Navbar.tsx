@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Eye, EyeOff, Menu, X, Terminal, Languages, Search } from 'lucide-react';
+import { Eye, EyeOff, Menu, X, Terminal, Languages, Search, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSound } from '../../context/SoundContext';
 import { ScrambleText } from '../ui/ScrambleText';
 
 interface NavbarProps {
@@ -16,6 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
   const [simulatedPing, setSimulatedPing] = useState(11);
   const location = useLocation();
   const { lang, setLang, t } = useLanguage();
+  const { soundEnabled, toggleSound } = useSound();
 
   const toggleNegativeMode = () => {
     setIsInverted(!isInverted);
@@ -45,6 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
     { label: t('navOverview'), to: '/' },
     { label: t('navProjects'), to: '/projects' },
     { label: t('navLab'), to: '/lab' },
+    { label: t('navNotes'), to: '/notes' },
     { label: t('navCv'), to: '/cv' },
   ];
 
@@ -105,6 +108,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenCommandPal
               </span>
             </button>
           )}
+
+          {/* Tactical HUD Sound Toggle */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs border transition-all rounded ${
+              soundEnabled
+                ? 'border-blue-400/60 bg-blue-500/15 text-blue-300'
+                : 'border-[rgba(242,242,238,0.15)] bg-[rgba(242,242,238,0.03)] text-[#8a8a86] hover:text-[#f2f2ee]'
+            }`}
+            title={soundEnabled ? 'Mute Tactical HUD Sound' : 'Enable Tactical HUD Sound'}
+            aria-label={soundEnabled ? 'Mute Tactical HUD Sound' : 'Enable Tactical HUD Sound'}
+          >
+            {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-blue-400" /> : <VolumeX className="w-3.5 h-3.5" />}
+          </button>
 
           {/* Language Switcher Pill (EN / ID) */}
           <button

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 export type Language = 'en' | 'id';
 
@@ -11,113 +11,178 @@ interface Translations {
 
 export const translations: Translations = {
   // Navigation
-  navOverview: { en: "01 // OVERVIEW", id: "01 // BERANDA" },
-  navProjects: { en: "02 // PROJECTS", id: "02 // PROYEK" },
-  navLab: { en: "03 // THE LAB", id: "03 // LABORATORIUM" },
-  navStack: { en: "04 // STACK", id: "04 // KEAHLIAN" },
-  navExperience: { en: "05 // EXPERIENCE", id: "05 // KARIR" },
-  navCv: { en: "04 // CV", id: "04 // CV" },
-  navContact: { en: "07 // CONTACT", id: "07 // KONTAK" },
-  navOnline: { en: "ONLINE", id: "AKTIF" },
+  navOverview: { en: '01 // OVERVIEW', id: '01 // BERANDA' },
+  navProjects: { en: '02 // PROJECTS', id: '02 // PROYEK' },
+  navLab: { en: '03 // THE LAB', id: '03 // LAB' },
+  navNotes: { en: '04 // NOTES', id: '04 // CATATAN' },
+  navCv: { en: '05 // CV', id: '05 // CV' },
+  navOnline: { en: 'ONLINE', id: 'AKTIF' },
 
   // Hero
-  heroTagline: {
-    en: "NETWORK ENGINEER & WEB DEVELOPER",
-    id: "NETWORK ENGINEER & PENGEMBANG WEB",
+  heroAvailBadge: {
+    en: 'OPEN FOR NETWORK ENGINEERING & WEB COLLABORATION — ITS SURABAYA',
+    id: 'TERBUKA UNTUK KOLABORASI NETWORK ENGINEERING & WEB — ITS SURABAYA',
   },
-  heroTitle1: { en: "ARCHITECTING", id: "MERANCANG" },
-  heroTitle2: { en: "NETWORKS", id: "JARINGAN" },
-  heroTitle3: { en: "& WEB INTERFACES.", id: "& TAMPILAN WEB." },
-  heroDesc: {
-    en: "I bridge the gap between deep systems infrastructure and modern high-performance web applications. From designing fault-tolerant BGP routing and enterprise VPN topologies to building reactive web interfaces with React and TypeScript.",
-    id: "Menjembatani infrastruktur sistem jaringan tingkat lanjut dengan aplikasi web modern berkinerja tinggi. Dari perancangan routing BGP berkeandalan tinggi dan topologi VPN perusahaan, hingga antarmuka web reaktif dengan React dan TypeScript.",
+  heroOpenCollab: { en: '[ 00 ] - OPEN TO COLLABORATIONS', id: '[ 00 ] - TERBUKA UNTUK KOLABORASI' },
+  heroSubtitle: {
+    en: 'ARCHITECTING RESILIENT NETWORKS & REACTIVE WEB INTERFACES',
+    id: 'MERANCANG JARINGAN TANGGUH & ANTARMUKA WEB REAKTIF',
   },
-  heroExplore: { en: "EXPLORE WORK", id: "LIHAT KARYA" },
-  heroCli: { en: "LAUNCH CLI TERMINAL", id: "BUKA TERMINAL CLI" },
-  heroScroll: { en: "SCROLL TO DISCOVER", id: "GULIR KE BAWAH" },
-  heroStatus: { en: "AVAILABLE FOR CONTRACT & FULL-TIME", id: "TERSEDIA UNTUK KONTRAK & FULL-TIME" },
+  heroSeeProjects: { en: 'SEE PROJECTS', id: 'LIHAT PROYEK' },
+  heroGetInTouch: { en: 'GET IN TOUCH', id: 'HUBUNGI SAYA' },
+  heroScheduleCall: { en: 'SCHEDULE CALL', id: 'JADWALKAN CALL' },
+  heroScroll: { en: 'SCROLL TO DISCOVER', id: 'GULIR KE BAWAH' },
+  heroStatus: { en: 'AVAILABLE FOR CONTRACT & FULL-TIME', id: 'TERSEDIA UNTUK KONTRAK & FULL-TIME' },
 
   // Metrics
-  metricUptime: { en: "NETWORK UPTIME", id: "UPTIME JARINGAN" },
-  metricLatency: { en: "LATENCY TARGET", id: "TARGET LATENSI" },
-  metricSystems: { en: "SYSTEMS DEPLOYED", id: "SISTEM TERPASANG" },
-  metricAudits: { en: "SECURITY AUDITS", id: "AUDIT KEAMANAN" },
+  metricUptime: { en: 'PUBLISHED BOOKS', id: 'BUKU DITERBITKAN' },
+  metricLatency: { en: 'VENDOR CERTS', id: 'SERTIFIKASI VENDOR' },
+  metricSystems: { en: 'NATIONAL AWARDS', id: 'PRESTASI NASIONAL' },
+  metricAudits: { en: 'STUDENTS TRAINED', id: 'PESERTA DILATIH' },
+
+  // About
+  aboutTag: { en: '01 // CORE PHILOSOPHY', id: '01 // FILOSOFI INTI' },
+  aboutSubtitle: {
+    en: 'Networks and web applications are two sides of the same coin: one routes the packets, the other renders the value.',
+    id: 'Jaringan dan aplikasi web adalah dua sisi mata uang yang sama: satu merutekan paket, yang lain menyajikan nilainya.',
+  },
 
   // Projects
-  projTag: { en: "02 // SELECTED WORK", id: "02 // KARYA PILIHAN" },
-  projTitle1: { en: "SYSTEMS, NETWORKS", id: "SISTEM, JARINGAN" },
-  projTitle2: { en: "& WEB APPS", id: "& APLIKASI WEB" },
+  projTag: { en: '02 // SELECTED WORK', id: '02 // KARYA PILIHAN' },
+  projTitle1: { en: 'SELECTED ARCHITECTURE', id: 'ARSITEKTUR PILIHAN' },
+  projTitle2: { en: '& SYSTEMS WORK', id: '& KARYA SISTEM' },
   projDesc: {
-    en: "Production-grade infrastructures, automated VPN meshes, and high-performance web applications deployed end-to-end.",
-    id: "Infrastruktur kelas produksi, jaringan mesh VPN otomatis, dan aplikasi web performa tinggi dari hulu ke hilir.",
+    en: 'Production-grade infrastructures, automated VPN meshes, and high-performance web applications deployed end-to-end.',
+    id: 'Infrastruktur kelas produksi, jaringan mesh VPN otomatis, dan aplikasi web performa tinggi dari hulu ke hilir.',
   },
-  allProjectsBtn: { en: "VIEW ALL PROJECTS →", id: "LIHAT SEMUA PROYEK →" },
+  allProjectsBtn: { en: 'VIEW ALL PROJECTS', id: 'SEMUA PROYEK' },
+
+  // Bookshelf
+  booksTag: { en: '02B // TECHNICAL PUBLICATIONS', id: '02B // PUBLIKASI BUKU TEKNIS' },
+  booksTitle1: { en: '5 PUBLISHED TEXTBOOKS', id: '5 BUKU TEKNIS TERBIT' },
+  booksTitle2: { en: '772 PAGES AUTHORED', id: 'TOTAL 772 HALAMAN' },
+  booksDesc: {
+    en: 'Self-authored comprehensive engineering guides covering Cisco CCNP/CCNA, MikroTik MTCRE/MTCNA, and AWS Cloud Infrastructure.',
+    id: 'Buku panduan engineering yang ditulis secara mandiri mencakup Cisco CCNP/CCNA, MikroTik MTCRE/MTCNA, hingga AWS Cloud.',
+  },
 
   // The Lab
-  labTag: { en: "03 // THE LAB & EXPERIMENTS", id: "03 // LAB & EKSPERIMEN" },
-  labTitle1: { en: "SYSTEMS DISSECTED", id: "BEDAH SISTEM" },
-  labTitle2: { en: "LIVE IN THE BROWSER", id: "LANGSUNG DI BROWSER" },
+  labTag: { en: '03 // THE LAB & EXPERIMENTS', id: '03 // LAB & EKSPERIMEN' },
+  labTitle1: { en: 'SYSTEMS DISSECTED', id: 'BEDAH SISTEM' },
+  labTitle2: { en: 'LIVE IN THE BROWSER', id: 'LANGSUNG DI BROWSER' },
   labDesc: {
-    en: "Interactive prototypes, network topology simulators, and honest component autopsies inspired by creative coding.",
-    id: "Prototipe interaktif, simulator topologi jaringan, dan bedah komponen terbuka berjiwa creative coding.",
+    en: 'Interactive prototypes, dual-ISP failover simulator, MikroTik/Cisco config generators, and honest component autopsies.',
+    id: 'Prototipe interaktif, simulator failover dual-ISP, generator konfigurasi MikroTik/Cisco, dan bedah komponen secara terbuka.',
   },
-  exploreLabBtn: { en: "ENTER THE FULL LAB →", id: "MASUK KE LAB LENGKAP →" },
+  exploreLabBtn: { en: 'ENTER THE FULL LAB', id: 'MASUK KE LAB LENGKAP' },
+
+  // Achievements
+  achTag: { en: '03B // HALL OF FAME', id: '03B // PRESTASI NASIONAL' },
+  achTitle1: { en: 'COMPETITIONS', id: 'KOMPETISI' },
+  achTitle2: { en: '& HONORS', id: '& PENGHARGAAN' },
+  achDesc: {
+    en: 'National cybersecurity Capture The Flag (CTF), network administration finals, and Google Cloud recognition.',
+    id: 'Rekam jejak kejuaraan Capture The Flag (CTF), finalis administrasi jaringan nasional, dan pencapaian Google Cloud.',
+  },
 
   // Skills
-  skillsTag: { en: "04 // TECHNICAL SPECIFICATIONS", id: "04 // SPESIFIKASI TEKNIS" },
-  skillsTitle1: { en: "ROUTING PROTOCOLS", id: "PROTOKOL ROUTING" },
-  skillsTitle2: { en: "& CODE RUNTIMES", id: "& RUNTIME KODE" },
+  skillsTag: { en: '04 // TECHNICAL SPECIFICATIONS', id: '04 // SPESIFIKASI TEKNIS' },
+  skillsTitle1: { en: 'ROUTING PROTOCOLS', id: 'PROTOKOL ROUTING' },
+  skillsTitle2: { en: '& CODE RUNTIMES', id: '& RUNTIME KODE' },
+
+  // Certificates
+  certTag: { en: '05 // INDUSTRY CERTIFICATIONS & LICENSES', id: '05 // SERTIFIKASI & LISENSI INDUSTRI' },
+  certTitle1: { en: 'VERIFIED CREDENTIALS', id: 'KREDENSIAL TERVERIFIKASI' },
+  certTitle2: { en: '& ENGINEERING LICENSES', id: '& LISENSI ENGINEERING' },
+  certHint: {
+    en: 'CLICK ANY CERTIFICATE FOR OFFICIAL VERIFICATION',
+    id: 'KLIK SERTIFIKAT UNTUK VERIFIKASI RESMI',
+  },
 
   // Experience
-  expTag: { en: "05 // TRACK RECORD", id: "05 // REKAM JEJAK" },
-  expTitle1: { en: "CAREER JOURNEY", id: "PERJALANAN KARIR" },
-  expTitle2: { en: "& RESPONSIBILITIES", id: "& TANGGUNG JAWAB" },
+  expTag: { en: '06 // TRACK RECORD', id: '06 // REKAM JEJAK KARIR' },
+  expTitle1: { en: 'CAREER JOURNEY & RESPONSIBILITIES', id: 'PERJALANAN KARIR & TANGGUNG JAWAB' },
+  expDesc: {
+    en: 'Proven history of delivering rock-solid network uptime, secure VPN tunnels, and high-velocity web platforms.',
+    id: 'Rekam jejak teruji dalam menjaga uptime jaringan enterprise, terowongan VPN aman, dan platform web berkecepatan tinggi.',
+  },
+
+  // Guestbook
+  guestTag: { en: '06B // PACKET LOG', id: '06B // BUKU TAMU JARINGAN' },
+  guestTitle1: { en: 'PEER PING LOG', id: 'LOG PING REKAN' },
+  guestTitle2: { en: '& ENDORSEMENTS', id: '& APRESIASI' },
+  guestDesc: {
+    en: 'Lightweight [ICMP_ACK 200] guestbook stream for peers, fellow students, and engineering collaborators.',
+    id: 'Buku tamu ringan bergaya log paket jaringan [ICMP_ACK 200] untuk rekan kuliah, kolega, dan kolaborator.',
+  },
 
   // Contact
-  contactTag: { en: "07 // ESTABLISH CONNECTION", id: "07 // BANGUN KONEKSI" },
-  contactTitle1: { en: "LET'S WORK", id: "MARI KERJA" },
-  contactTitle2: { en: "TOGETHER.", id: "SAMA." },
-  contactCopy: { en: "COPY EMAIL", id: "SALIN EMAIL" },
-  contactCopied: { en: "COPIED!", id: "TERSALIN!" },
-  contactSend: { en: "SEND TRANSMISSION", id: "KIRIM PESAN" },
-  contactSent: { en: "MESSAGE TRANSMITTED!", id: "PESAN TERKIRIM!" },
+  contactTag: { en: '07 // ESTABLISH CONNECTION', id: '07 // BANGUN KONEKSI' },
+  contactCopy: { en: 'COPY EMAIL', id: 'SALIN EMAIL' },
+  contactCopied: { en: 'COPIED!', id: 'TERSALIN!' },
+  contactSend: { en: 'SEND TRANSMISSION', id: 'KIRIM PESAN' },
+  contactSent: { en: 'MESSAGE TRANSMITTED!', id: 'PESAN TERKIRIM!' },
 };
 
 interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   t: (key: string) => string;
+  tx: (enText: string, idText: string) => string;
 }
 
-const LanguageContext = createContext<LanguageContextType>({
-  lang: 'en',
-  setLang: () => {},
-  t: (key: string) => key,
-});
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+const LANG_STORAGE_KEY = 'netdev_lang_v1';
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
-    const saved = localStorage.getItem('portfolio_lang');
-    return (saved === 'id' || saved === 'en') ? saved : 'en';
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      return saved === 'id' ? 'id' : 'en';
+    } catch {
+      return 'en';
+    }
   });
 
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    localStorage.setItem('portfolio_lang', newLang);
-  };
-
-  const t = (key: string): string => {
-    if (translations[key]) {
-      return translations[key][lang] || translations[key].en;
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // ignore storage errors
     }
-    return key;
-  };
+  }, [lang]);
+
+  const setLang = useCallback((nextLang: Language) => {
+    setLangState(nextLang);
+  }, []);
+
+  const t = useCallback(
+    (key: string): string => {
+      return translations[key]?.[lang] ?? key;
+    },
+    [lang]
+  );
+
+  const tx = useCallback(
+    (enText: string, idText: string): string => {
+      return lang === 'id' ? idText : enText;
+    },
+    [lang]
+  );
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, tx }}>
       {children}
     </LanguageContext.Provider>
   );
 };
 
-export const useLanguage = () => useContext(LanguageContext);
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};

@@ -4,29 +4,38 @@ import { profileData } from '../../data/profile';
 import { RevealWrapper } from '../ui/RevealWrapper';
 import { ProximityText } from '../ui/ProximityText';
 import { MaskedHeading } from '../ui/MaskedHeading';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const AboutSection: React.FC = () => {
+  const { t, tx } = useLanguage();
+
   const pillars = [
     {
       icon: Network,
-      title: "Resilient Routing & Network Backbones",
-      description:
-        "Designing and maintaining fault-tolerant enterprise topologies, dynamic BGP transit peering, OSPF interior routing, and zero-trust WireGuard/IPsec tunnels. Built for zero-downtime operations.",
-      tag: "INFRASTRUCTURE",
+      title: tx('Resilient Routing & Network Backbones', 'Routing Tangguh & Backbone Jaringan'),
+      description: tx(
+        'Designing and maintaining fault-tolerant enterprise topologies, dynamic BGP transit peering, OSPF interior routing, and zero-trust WireGuard/IPsec tunnels. Built for zero-downtime operations.',
+        'Merancang dan memelihara topologi jaringan enterprise tahan gangguan, peering BGP dinamis, OSPF interior routing, serta terowongan terenkripsi WireGuard/IPsec untuk operasional zero-downtime.'
+      ),
+      tag: 'INFRASTRUCTURE',
     },
     {
       icon: Code2,
-      title: "Modern Full-Stack Web Development",
-      description:
-        "Crafting snappy, reactive frontend interfaces with React, TypeScript, and modern CSS, paired with robust backend APIs in Node.js and Python. Focused on 60 FPS performance and clean code design.",
-      tag: "WEB ENGINEERING",
+      title: tx('Modern Full-Stack Web Development', 'Pengembangan Web Modern Full-Stack'),
+      description: tx(
+        'Crafting snappy, reactive frontend interfaces with React, TypeScript, and modern CSS, paired with robust backend APIs in Node.js and Python. Focused on 60 FPS performance and clean code design.',
+        'Membangun antarmuka web reaktif yang cepat dengan React, TypeScript, dan CSS modern, dipadukan API backend handal berbasis Node.js & Python dengan fokus performa 60 FPS.'
+      ),
+      tag: 'WEB ENGINEERING',
     },
     {
       icon: Activity,
-      title: "Telemetry & Network Observability",
-      description:
-        "Implementing high-frequency telemetry pipelines parsing SNMP, syslog, and NetFlow streams with Grafana and Prometheus to identify latency spikes and packet loss before users feel it.",
-      tag: "OBSERVABILITY",
+      title: tx('Telemetry & Network Observability', 'Telemetri & Observabilitas Jaringan'),
+      description: tx(
+        'Implementing high-frequency telemetry pipelines parsing SNMP, syslog, and NetFlow streams with Grafana and Prometheus to identify latency spikes and packet loss before users feel it.',
+        'Mengimplementasikan jalur telemetri real-time berbasis SNMP, syslog, dan NetFlow bersama Wazuh/Grafana untuk mendeteksi lonjakan latensi dan packet loss sebelum dirasakan pengguna.'
+      ),
+      tag: 'OBSERVABILITY',
     },
   ];
 
@@ -37,22 +46,22 @@ export const AboutSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
             <span className="font-mono text-xs tracking-widest uppercase text-blue-400 mb-3 block">
-              01 // CORE PHILOSOPHY
+              {t('aboutTag')}
             </span>
             <MaskedHeading
               as="h2"
               className="font-display font-light text-5xl md:text-7xl uppercase text-[#f2f2ee] tracking-tight block"
             >
-              FROM ROUTING TABLES
+              {tx('FROM ROUTING TABLES', 'DARI TABEL ROUTING')}
             </MaskedHeading>
             <div className="font-display font-extrabold text-5xl md:text-7xl uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#f2f2ee] to-[#8a8a86]">
               <ProximityText minWeight={350} maxWeight={900} radius={260}>
-                TO BROWSER RUNTIMES
+                {tx('TO BROWSER RUNTIMES', 'HINGGA RUNTIME WEB')}
               </ProximityText>
             </div>
           </div>
           <p className="font-mono text-xs md:text-sm text-[#8a8a86] max-w-md leading-relaxed">
-            Networks and web applications are two sides of the same coin: one routes the packets, the other renders the value.
+            {t('aboutSubtitle')}
           </p>
         </div>
 

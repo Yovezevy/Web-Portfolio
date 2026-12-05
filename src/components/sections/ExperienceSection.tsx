@@ -3,8 +3,10 @@ import { MapPin, CheckCircle } from 'lucide-react';
 import { experienceData } from '../../data/experience';
 import { MaskedHeading } from '../ui/MaskedHeading';
 import { RevealWrapper } from '../ui/RevealWrapper';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const ExperienceSection: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section id="experience" className="py-24 px-6 md:px-12 border-b border-[rgba(242,242,238,0.1)]">
       <div className="max-w-7xl mx-auto">
@@ -12,17 +14,17 @@ export const ExperienceSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
             <span className="font-mono text-xs tracking-widest uppercase text-blue-400 mb-3 block">
-              05 // TRACK RECORD
+              {t('expTag')}
             </span>
             <MaskedHeading
               as="h2"
               className="font-display font-light text-5xl md:text-7xl uppercase text-[#f2f2ee] tracking-tight"
             >
-              CAREER JOURNEY &amp; RESPONSIBILITIES
+              {t('expTitle1')}
             </MaskedHeading>
           </div>
           <p className="font-mono text-xs md:text-sm text-[#8a8a86] max-w-md">
-            Proven history of delivering rock-solid network uptime, secure VPN tunnels, and high-velocity web platforms.
+            {t('expDesc')}
           </p>
         </div>
 

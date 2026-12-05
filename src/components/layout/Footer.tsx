@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, Code2, Globe, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUp, Code2, Globe, Mail, MessageCircle, Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profileData } from '../../data/profile';
 import { RidgeLinesCanvas } from '../ui/RidgeLinesCanvas';
 import { ProximityText } from '../ui/ProximityText';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSound } from '../../context/SoundContext';
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
   <svg
@@ -25,25 +26,53 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-
 );
 
 export const Footer: React.FC = () => {
-  const { lang } = useLanguage();
+  const { lang, tx } = useLanguage();
+  const { soundEnabled } = useSound();
   const [time, setTime] = useState<string>('');
+  const [isWorkingHours, setIsWorkingHours] = useState<boolean>(true);
+  const [netInfo] = useState<{ type: string; rtt: string }>(() => {
+    if (typeof navigator !== 'undefined') {
+      const nav = navigator as unknown as {
+        connection?: { effectiveType?: string; rtt?: number };
+      };
+      if (nav.connection) {
+        return {
+          type: (nav.connection.effectiveType || '4g').toUpperCase(),
+          rtt: nav.connection.rtt ? `${nav.connection.rtt}ms` : '~20ms',
+        };
+      }
+    }
+    return { type: '4G / FIBER', rtt: '~18ms' };
+  });
 
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
       setTime(
         now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Jakarta',
           hour12: false,
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
-          timeZoneName: 'short',
         })
       );
+      const jakartaHour = Number(
+        now.toLocaleString('en-US', {
+          timeZone: 'Asia/Jakarta',
+          hour12: false,
+          hour: '2-digit',
+        })
+      );
+      setIsWorkingHours(jakartaHour >= 8 && jakartaHour < 22);
     };
-    updateTime();
+    const initTimer = window.setTimeout(updateTime, 0);
     const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(interval);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -110,23 +139,28 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-xs text-[#8a8a86]">
               <li>
-                <Link to="/project/dual-isp-redundancy" className="hover:text-[#f2f2ee] transition-colors">
+                <Link to="/project/dual-isp-redundant-network" className="hover:text-[#f2f2ee] transition-colors">
                   Dual-ISP Campus
                 </Link>
               </li>
               <li>
-                <Link to="/project/fortigate-wazuh-siem" className="hover:text-[#f2f2ee] transition-colors">
+                <Link to="/project/enterprise-fortinet-siem" className="hover:text-[#f2f2ee] transition-colors">
                   Fortinet SIEM
                 </Link>
               </li>
               <li>
-                <Link to="/project/five-network-textbooks" className="hover:text-[#f2f2ee] transition-colors">
+                <Link to="/project/published-technical-books" className="hover:text-[#f2f2ee] transition-colors">
                   5 Network Books
                 </Link>
               </li>
               <li>
+                <Link to="/notes" className="hover:text-[#f2f2ee] transition-colors">
+                  RFC &amp; CTF Notes
+                </Link>
+              </li>
+              <li>
                 <Link to="/projects" className="text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-1">
-                  <span>View All (8+)</span>
+                  <span>View All</span>
                   <span>→</span>
                 </Link>
               </li>
@@ -153,13 +187,13 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://github.com/Akiyo974"
+                  href="https://github.com/Yovezevy"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#f2f2ee] transition-colors inline-flex items-center gap-1.5"
                 >
                   <Code2 className="w-3.5 h-3.5" />
-                  <span>GitHub ↗</span>
+                  <span>GitHub (@Yovezevy) ↗</span>
                 </a>
               </li>
               <li>
@@ -245,7 +279,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 3. Bottom Colophon & Scroll to Top */}
-        <div className="pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-[#52524e]">
+        <div className="pt-8 pb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-[#52524e]">
           <div>
             <p>
               © {new Date().getFullYear()} <strong className="text-[#8a8a86]">Muhammad Ihsan Malarangeng</strong>. All rights reserved.
@@ -256,12 +290,35 @@ export const Footer: React.FC = () => {
           </div>
 
           <button
+            type="button"
             onClick={scrollToTop}
             className="group flex items-center gap-2 px-3.5 py-1.5 border border-[rgba(242,242,238,0.15)] hover:border-[#f2f2ee] text-[#8a8a86] hover:text-[#050505] hover:bg-[#f2f2ee] transition-all rounded text-xs"
           >
             <span>BACK TO TOP</span>
             <ArrowUp className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />
           </button>
+        </div>
+
+        {/* 4. Live Edge NOC HUD Status Bar */}
+        <div className="pt-4 border-t border-[rgba(242,242,238,0.06)] flex flex-wrap items-center justify-between gap-3 text-[10px] text-[#52524e] uppercase tracking-widest">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 text-blue-400">
+              <Activity className="w-3 h-3" />
+              <span>CLIENT LINK: {netInfo.type} ({netInfo.rtt} RTT)</span>
+            </span>
+            <span className="hidden sm:inline">•</span>
+            <span>
+              SURABAYA NODE: {time || '--:--:--'} WIB (
+              <strong className={isWorkingHours ? 'text-blue-400' : 'text-amber-400'}>
+                {isWorkingHours ? tx('WORKING HOURS', 'JAM KERJA') : tx('ASYNC / OFF-HOURS', 'DI LUAR JAM KERJA')}
+              </strong>
+              )
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span>LANG: {lang.toUpperCase()}</span>
+            <span>HUD AUDIO: {soundEnabled ? 'ON' : 'OFF'}</span>
+          </div>
         </div>
       </div>
     </footer>

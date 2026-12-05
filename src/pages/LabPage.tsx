@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom';
 import { TopologyCanvas } from '../components/ui/TopologyCanvas';
 import { SubnetCalculator } from '../components/tools/SubnetCalculator';
 import { ClientTelemetryWidget } from '../components/tools/ClientTelemetryWidget';
+import { FailoverSimulator } from '../components/tools/FailoverSimulator';
+import { NetworkConfigGenerator } from '../components/tools/NetworkConfigGenerator';
+import { GithubTelemetryWidget } from '../components/sections/GithubTelemetryWidget';
 import { labExperiments } from '../data/lab';
 import { KineticText } from '../components/ui/KineticText';
 import { RevealWrapper } from '../components/ui/RevealWrapper';
@@ -116,14 +119,26 @@ export const LabPage: React.FC<LabPageProps> = ({ onOpenTerminal }) => {
           </div>
         </RevealWrapper>
 
-        {/* Live Network Engineering Tools (CIDR Calculator & Client Diagnostics) */}
+        {/* Live Network Engineering Tools (Failover Simulator, Config Builder, CIDR & Diagnostics) */}
         <div className="space-y-8 mb-16">
+          <RevealWrapper delay={0.05}>
+            <FailoverSimulator />
+          </RevealWrapper>
+
           <RevealWrapper delay={0.1}>
+            <NetworkConfigGenerator />
+          </RevealWrapper>
+
+          <RevealWrapper delay={0.15}>
             <SubnetCalculator />
           </RevealWrapper>
 
           <RevealWrapper delay={0.2}>
             <ClientTelemetryWidget />
+          </RevealWrapper>
+
+          <RevealWrapper delay={0.25}>
+            <GithubTelemetryWidget />
           </RevealWrapper>
         </div>
 

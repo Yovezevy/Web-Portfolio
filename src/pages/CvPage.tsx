@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Printer, Mail, Globe, MapPin, CheckCircle, ShieldCheck, BookOpen, Trophy, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Printer, Mail, Globe, MapPin, CheckCircle, ShieldCheck, BookOpen, Trophy, ExternalLink, FileText, LayoutGrid } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { experienceData } from '../data/experience';
@@ -7,9 +7,12 @@ import { skillsData } from '../data/skills';
 import { certificatesData } from '../data/certificates';
 import type { Certificate } from '../data/certificates';
 import { CertificateModal } from '../components/ui/CertificateModal';
+import { useLanguage } from '../context/LanguageContext';
 
 export const CvPage: React.FC = () => {
+  const { tx } = useLanguage();
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [cvMode, setCvMode] = useState<'visual' | 'ats'>('visual');
 
   const handlePrint = () => {
     window.print();
@@ -60,18 +63,165 @@ export const CvPage: React.FC = () => {
             <span>RETURN TO OVERVIEW</span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Dual-Mode Switcher */}
+            <div className="inline-flex rounded border border-[rgba(242,242,238,0.14)] bg-[#0a0a0a] p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setCvMode('visual')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded transition-colors ${
+                  cvMode === 'visual'
+                    ? 'bg-blue-400 text-[#050505] font-bold'
+                    : 'text-[#8a8a86] hover:text-[#f2f2ee]'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>{tx('VISUAL MODE', 'MODE VISUAL')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCvMode('ats')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded transition-colors ${
+                  cvMode === 'ats'
+                    ? 'bg-blue-400 text-[#050505] font-bold'
+                    : 'text-[#8a8a86] hover:text-[#f2f2ee]'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>{tx('ATS 1-COLUMN', 'ATS 1-KOLOM')}</span>
+              </button>
+            </div>
+
             <button
+              type="button"
               onClick={handlePrint}
               className="flex items-center gap-2 px-5 py-2.5 bg-[#f2f2ee] text-[#050505] hover:bg-blue-400 font-mono text-xs font-bold transition-all rounded uppercase tracking-wider"
             >
               <Printer className="w-4 h-4" />
-              <span>PRINT / SAVE AS PDF</span>
+              <span>{tx('PRINT / SAVE AS PDF', 'CETAK / SIMPAN PDF')}</span>
             </button>
           </div>
         </div>
 
-        {/* Printable Resume Container */}
+        {cvMode === 'ats' ? (
+          /* Clean Single-Column Standard ATS-Friendly Resume */
+          <div className="p-8 md:p-14 bg-white text-gray-900 rounded-lg shadow-2xl font-sans leading-relaxed max-w-4xl mx-auto">
+            <header className="pb-5 border-b-2 border-gray-900 mb-6">
+              <h1 className="text-3xl font-bold tracking-tight text-gray-950 uppercase">
+                {profileData.name}
+              </h1>
+              <p className="text-sm font-semibold text-blue-800 mt-1">
+                {profileData.role}
+              </p>
+              <p className="text-xs text-gray-700 mt-2">
+                {profileData.location} | {profileData.email} | github.com/Yovezevy | its.id/Portofolio_Ihsan
+              </p>
+            </header>
+
+            <section className="mb-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                SUMMARY
+              </h2>
+              <p className="text-xs text-gray-800">
+                {profileData.bio[0]} {profileData.bio[1]}
+              </p>
+            </section>
+
+            <section className="mb-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                EDUCATION
+              </h2>
+              <div className="space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <strong className="text-gray-950">Institut Teknologi Sepuluh Nopember (ITS) — Bachelor of Computer Engineering</strong>
+                  <span className="text-gray-600">2024 — Present</span>
+                </div>
+                <div className="flex justify-between">
+                  <strong className="text-gray-950">IDN Boarding School Bogor — Computer &amp; Network Engineering</strong>
+                  <span className="text-gray-600">2022 — 2024</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="mb-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                EXPERIENCE
+              </h2>
+              <div className="space-y-4">
+                {experienceData.map((exp) => (
+                  <div key={exp.period + exp.company} className="text-xs">
+                    <div className="flex justify-between font-bold text-gray-950">
+                      <span>{exp.role} — {exp.company}</span>
+                      <span className="font-normal text-gray-600">{exp.period}</span>
+                    </div>
+                    <p className="text-gray-700 mt-1 mb-1.5">{exp.description}</p>
+                    <ul className="list-disc pl-5 space-y-1 text-gray-800">
+                      {exp.achievements.map((ach, i) => (
+                        <li key={i}>{ach}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="mb-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                CERTIFICATIONS &amp; LICENSES
+              </h2>
+              <ul className="list-disc pl-5 space-y-1 text-xs text-gray-800">
+                {certifications.map((cert) => (
+                  <li key={cert.id}>
+                    <strong>{cert.title}</strong> — {cert.issuer} ({cert.credId}, {cert.period})
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="mb-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                TECHNICAL PUBLICATIONS (5 BOOKS • 772 PAGES)
+              </h2>
+              <ul className="list-disc pl-5 space-y-1 text-xs text-gray-800">
+                {publishedBooks.map((book) => (
+                  <li key={book.title}>
+                    <strong>{book.title}</strong> ({book.pages}, {book.date}) — {book.focus}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="mb-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                COMPETITIONS &amp; AWARDS
+              </h2>
+              <ul className="list-disc pl-5 space-y-1 text-xs text-gray-800">
+                {competitions.map((comp) => (
+                  <li key={comp.title}>
+                    <strong>{comp.title}</strong> — {comp.organizer} ({comp.year})
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="mb-4">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2">
+                TECHNICAL SKILLS &amp; LANGUAGES
+              </h2>
+              <div className="space-y-1 text-xs text-gray-800">
+                {skillsData.map((cat) => (
+                  <p key={cat.title}>
+                    <strong>{cat.title}:</strong> {cat.skills.map((s) => s.name).join(', ')}
+                  </p>
+                ))}
+                <p>
+                  <strong>Languages:</strong> Indonesian (Native, UKBI: 689), English (Professional, TEFL: 520 / IELTS: 6.5)
+                </p>
+              </div>
+            </section>
+          </div>
+        ) : (
+        /* Printable Resume Container */
         <div className="p-8 md:p-14 bg-[#0a0a0a] border border-[rgba(242,242,238,0.12)] rounded-lg font-mono print:bg-white print:text-black print:border-none print:p-0">
           {/* Header */}
           <div className="pb-8 border-b border-[rgba(242,242,238,0.1)] mb-8">
@@ -317,6 +467,7 @@ export const CvPage: React.FC = () => {
             </div>
           </div>
         </div>
+        )}
       </div>
 
       {/* Certificate Lightbox Modal */}

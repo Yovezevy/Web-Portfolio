@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
-import { Terminal, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Terminal, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { TopologyCanvas } from '../ui/TopologyCanvas';
+import { FailoverSimulator } from '../tools/FailoverSimulator';
 import { labExperiments } from '../../data/lab';
 import { MaskedHeading } from '../ui/MaskedHeading';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface LabSectionProps {
   onOpenTerminal: () => void;
 }
 
 export const LabSection: React.FC<LabSectionProps> = ({ onOpenTerminal }) => {
+  const { t, tx } = useLanguage();
   const [selectedExperiment, setSelectedExperiment] = useState(labExperiments[0]);
+  const [activeCanvasTab, setActiveCanvasTab] = useState<'failover' | 'topology'>('failover');
   const [pingResult, setPingResult] = useState<string | null>(null);
   const [isPinging, setIsPinging] = useState(false);
 
@@ -27,32 +32,66 @@ export const LabSection: React.FC<LabSectionProps> = ({ onOpenTerminal }) => {
     <section id="lab" className="py-24 px-6 md:px-12 border-b border-[rgba(242,242,238,0.1)] bg-[#070707]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <div className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-blue-400 mb-3">
               <Sparkles className="w-4 h-4" />
-              <span>03 // THE LAB &amp; EXPERIMENTS</span>
+              <span>{t('labTag')}</span>
             </div>
             <MaskedHeading
               as="h2"
               className="font-display font-light text-5xl md:text-7xl uppercase text-[#f2f2ee] tracking-tight block"
             >
-              SYSTEMS DISSECTED
+              {t('labTitle1')}
             </MaskedHeading>
             <div className="font-display font-extrabold text-5xl md:text-7xl uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-[#f2f2ee] tracking-tight">
-              LIVE IN THE BROWSER
+              {t('labTitle2')}
             </div>
           </div>
-          <p className="font-mono text-xs md:text-sm text-[#8a8a86] max-w-md">
-            Interactive prototypes, network topology simulators, and honest component autopsies inspired by creative coding.
-          </p>
+          <div className="space-y-3">
+            <p className="font-mono text-xs md:text-sm text-[#8a8a86] max-w-md">
+              {t('labDesc')}
+            </p>
+            <Link
+              to="/lab"
+              className="inline-flex items-center gap-2 font-mono text-xs text-blue-400 hover:text-blue-300 uppercase tracking-wider"
+            >
+              <span>{t('exploreLabBtn')}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Experiment Visualizer Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          {/* Left Column: Live Interactive Canvas */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            <TopologyCanvas />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+          {/* Left Column: Failover Simulator / Live Interactive Topology Canvas */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            <div className="flex flex-wrap gap-2 font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => setActiveCanvasTab('failover')}
+                className={`px-3.5 py-1.5 rounded border transition-colors ${
+                  activeCanvasTab === 'failover'
+                    ? 'bg-blue-400 text-[#050505] border-blue-400 font-bold'
+                    : 'bg-[#0d0d0d] text-[#8a8a86] border-[rgba(242,242,238,0.12)] hover:text-[#f2f2ee]'
+                }`}
+              >
+                {tx('DUAL-ISP FAILOVER SIM', 'SIMULATOR FAILOVER ISP')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveCanvasTab('topology')}
+                className={`px-3.5 py-1.5 rounded border transition-colors ${
+                  activeCanvasTab === 'topology'
+                    ? 'bg-blue-400 text-[#050505] border-blue-400 font-bold'
+                    : 'bg-[#0d0d0d] text-[#8a8a86] border-[rgba(242,242,238,0.12)] hover:text-[#f2f2ee]'
+                }`}
+              >
+                {tx('LIVE PACKET TOPOLOGY', 'TOPOLOGI PAKET LIVE')}
+              </button>
+            </div>
+
+            {activeCanvasTab === 'failover' ? <FailoverSimulator /> : <TopologyCanvas />}
 
             {/* Quick Live Latency Probe Widget */}
             <div className="p-5 bg-[#0d0d0d] border border-[rgba(242,242,238,0.1)] rounded-lg font-mono text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

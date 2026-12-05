@@ -165,3 +165,52 @@ html.lenis, html.lenis body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Native <dialog> top-layer scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Screen-reader only live announcement utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Post-interaction form validation styling */
+:is(:user-invalid, .user-invalid-fallback) {
+  border-color: rgba(248, 113, 113, 0.75) !important;
+  background-color: rgba(127, 29, 29, 0.14) !important;
+}
+
+:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(96, 165, 250, 0.55) !important;
+}
+
+/* Clean print rules for ATS CV mode */
+@media print {
+  .grain-overlay,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+}

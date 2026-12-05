@@ -1,14 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Terminal, ArrowUpRight, Star } from 'lucide-react';
-import { DitheredSphere } from '../3d/DitheredSphere';
 import { RevealWrapper } from '../ui/RevealWrapper';
 import { ProximityText } from '../ui/ProximityText';
+import { useLanguage } from '../../context/LanguageContext';
+
+const DitheredSphere = lazy(() =>
+  import('../3d/DitheredSphere').then((m) => ({ default: m.DitheredSphere }))
+);
 
 interface HeroSectionProps {
   onOpenTerminal: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
+  const { t, tx } = useLanguage();
   const [localTime, setLocalTime] = useState('');
 
   useEffect(() => {
@@ -37,9 +42,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,255,255,0.08)_0%,rgba(20,20,20,0.45)_40%,rgba(5,5,5,1)_85%)] pointer-events-none z-0" />
       <div className="absolute inset-0 bg-dots opacity-40 pointer-events-none z-0" />
 
-      {/* 3D Halftone Dithered Sphere with Illumination (Unobstructed on Right) */}
+      {/* 3D Halftone Dithered Sphere with Illumination (Lazy-Loaded WebGL Chunk) */}
       <div className="absolute right-2 sm:right-6 md:right-12 lg:right-20 xl:right-28 top-1/2 -translate-y-1/2 w-full max-w-[480px] md:max-w-[580px] aspect-square opacity-50 md:opacity-90 pointer-events-none z-0">
-        <DitheredSphere />
+        <Suspense fallback={<div className="w-full h-full rounded-full bg-blue-500/5 blur-2xl" />}>
+          <DitheredSphere />
+        </Suspense>
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-between flex-1">
@@ -53,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
               MI
             </span>
             <span className="text-[11px] tracking-wider text-[#8a8a86] group-hover:text-[#f2f2ee] transition-colors">
-              AVAILABLE FOR FULL-TIME &amp; CONTRACTS — SURABAYA (ITS)
+              {t('heroAvailBadge')}
             </span>
             <span className="text-blue-400 font-bold group-hover:translate-x-0.5 transition-transform">
               CONTACT ↗
@@ -90,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
         <div className="my-auto py-10 max-w-3xl">
           <div className="text-xs tracking-widest text-[#8a8a86] uppercase mb-4 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-            <span>[ 00 ] - OPEN TO COLLABORATIONS</span>
+            <span>{t('heroOpenCollab')}</span>
           </div>
 
           <h1 className="font-display font-light text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[0.88] text-[#f2f2ee] uppercase select-none">
@@ -109,7 +116,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
 
           <RevealWrapper delay={0.4}>
             <p className="mt-7 font-sans text-base md:text-lg text-[#8a8a86] max-w-xl font-light leading-relaxed">
-              Junior Network Engineer &amp; Computer Engineering student at Institut Teknologi Sepuluh Nopember (ITS). I bridge enterprise routing, BGP/OSPF redundancy, and snappy reactive web interfaces with React and TypeScript.
+              {tx(
+                'Junior Network Engineer & Computer Engineering student at Institut Teknologi Sepuluh Nopember (ITS). I bridge enterprise routing, BGP/OSPF redundancy, and snappy reactive web interfaces with React and TypeScript.',
+                'Junior Network Engineer & Mahasiswa Teknik Komputer di Institut Teknologi Sepuluh Nopember (ITS). Menghubungkan keandalan routing enterprise, redundansi BGP/OSPF, dan antarmuka web modern berbasis React & TypeScript.'
+              )}
             </p>
           </RevealWrapper>
 
@@ -119,7 +129,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
                 href="#projects"
                 className="px-6 py-3.5 bg-[#f2f2ee] text-[#050505] hover:bg-blue-400 transition-all font-bold rounded-sm flex items-center gap-2"
               >
-                <span>SEE PROJECTS</span>
+                <span>{t('heroSeeProjects')}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
 
@@ -127,7 +137,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenTerminal }) => {
                 href="#contact"
                 className="px-6 py-3.5 border border-[rgba(242,242,238,0.2)] bg-[rgba(242,242,238,0.03)] hover:bg-[#f2f2ee] hover:text-[#050505] text-[#f2f2ee] transition-all font-semibold rounded-sm"
               >
-                <span>GET IN TOUCH</span>
+                <span>{t('heroGetInTouch')}</span>
               </a>
 
               <button
