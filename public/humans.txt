@@ -4,12 +4,14 @@
 # DEVELOPER
   Name: Muhammad Ihsan Malarangeng
   Role: Junior Network Engineer & Computer Engineering Student @ ITS
-  Site: https://its.id/Portofolio_Ihsan
+  LinkedIn: https://www.linkedin.com/in/muhammad-ihsan-malarangeng-956419248
+  GitHub: https://github.com/Yovezevy
+  Instagram: https://www.instagram.com/blog_etc22/
   Location: Surabaya & Balikpapan, Indonesia
   Contact: sann252101@gmail.com
 
 # TECHNOLOGY COLOPHON
-  Standards: HTML5, CSS3, ES2022, WCAG 2.1 AA
-  Core: React 18, TypeScript, Vite, Tailwind CSS
+  Standards: HTML5, CSS3, ES2023, WCAG 2.1 AA
+  Core: React 19, TypeScript, Vite 8, Tailwind CSS
   Motion & Graphics: Three.js (Dithered Fibonacci Sphere), GSAP (ScrollTrigger), Lenis
   Typography: Big Shoulders Display, Geist, Geist Mono

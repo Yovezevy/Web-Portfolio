@@ -8,7 +8,10 @@
 - Location: Surabaya & Balikpapan, Indonesia
 - Email: sann252101@gmail.com
 - Contact: +6282255176697
-- Portfolio: https://its.id/Portofolio_Ihsan
+- LinkedIn: https://www.linkedin.com/in/muhammad-ihsan-malarangeng-956419248
+- GitHub: https://github.com/Yovezevy
+- Instagram: https://www.instagram.com/blog_etc22/
+- Portfolio Routes: / (Overview), /projects (Archive), /lab (Dual-ISP Failover Sim, Config Builder, Subnet Calculator), /notes (RFC & CTF Writeups), /cv (Visual & ATS Resume)
 
 ## Core Certifications
 - Cisco Certified Network Associate (CCNA 200-301) #478915238

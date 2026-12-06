@@ -113,10 +113,10 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
         'Sorotan utama: Infrastruktur Dual-ISP + PCQ QoS (SLA 99.98%), implementasi FortiGate + Wazuh SIEM di PT Adhi Tekno Solusindo, Rank 6 Compfest CTF UI, Finalis 5 ITFEST IPB, dan Finalis NETCOMP UGM.'
       );
     }
-    if (q.includes('contact') || q.includes('hubungi') || q.includes('email') || q.includes('wa')) {
+    if (q.includes('contact') || q.includes('hubungi') || q.includes('email') || q.includes('wa') || q.includes('linkedin')) {
       return tx(
-        `Reach Ihsan directly via email at ${profileData.email} or WhatsApp (+62 822-5517-6697), or book a 15-minute slot inside the Contact section!`,
-        `Hubungi Ihsan langsung lewat email ${profileData.email}, WhatsApp (+62 822-5517-6697), atau jadwalkan call 15 menit langsung di bagian Kontak!`
+        `Reach Ihsan directly via email (${profileData.email}), LinkedIn (linkedin.com/in/muhammad-ihsan-malarangeng-956419248), or WhatsApp (+62 822-5517-6697) inside the Contact section!`,
+        `Hubungi Ihsan langsung lewat email (${profileData.email}), LinkedIn (linkedin.com/in/muhammad-ihsan-malarangeng-956419248), atau WhatsApp (+62 822-5517-6697) di bagian Kontak!`
       );
     }
     return tx(
@@ -252,6 +252,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
         <div className="space-y-1 text-[#8a8a86]">
           <p>EMAIL: <span className="text-blue-400">{profileData.email}</span></p>
           <p>WHATSAPP: <span className="text-blue-400">+62 822-5517-6697</span></p>
+          <p>LINKEDIN: <span className="text-blue-400">linkedin.com/in/muhammad-ihsan-malarangeng-956419248</span></p>
           <p>GITHUB: <span className="text-blue-400">github.com/Yovezevy</span></p>
         </div>
       );

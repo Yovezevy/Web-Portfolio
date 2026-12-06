@@ -114,7 +114,7 @@ export const CvPage: React.FC = () => {
                 {profileData.role}
               </p>
               <p className="text-xs text-gray-700 mt-2">
-                {profileData.location} | {profileData.email} | github.com/Yovezevy | its.id/Portofolio_Ihsan
+                {profileData.location} | {profileData.email} | linkedin.com/in/muhammad-ihsan-malarangeng-956419248 | github.com/Yovezevy
               </p>
             </header>
 
@@ -248,7 +248,14 @@ export const CvPage: React.FC = () => {
               <span>•</span>
               <span className="flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-blue-400" />
-                its.id/Portofolio_Ihsan
+                <a
+                  href="https://www.linkedin.com/in/muhammad-ihsan-malarangeng-956419248"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  linkedin.com/in/muhammad-ihsan-malarangeng-956419248
+                </a>
               </span>
             </div>
           </div>

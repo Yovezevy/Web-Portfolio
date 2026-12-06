@@ -198,7 +198,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/in/muhammad-ihsan"
+                  href="https://www.linkedin.com/in/muhammad-ihsan-malarangeng-956419248"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#f2f2ee] transition-colors inline-flex items-center gap-1.5"

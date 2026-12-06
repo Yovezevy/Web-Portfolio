@@ -22,7 +22,7 @@ export const profileData: ProfileData = {
   ],
   socials: [
     { label: "INSTAGRAM", url: "https://www.instagram.com/blog_etc22/", iconName: "Instagram" },
-    { label: "LINKEDIN", url: "https://linkedin.com", iconName: "Linkedin" },
+    { label: "LINKEDIN", url: "https://www.linkedin.com/in/muhammad-ihsan-malarangeng-956419248", iconName: "Linkedin" },
     { label: "GITHUB", url: "https://github.com/Yovezevy", iconName: "Github" },
     { label: "EMAIL", url: "mailto:sann252101@gmail.com", iconName: "Mail" }
   ],

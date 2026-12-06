@@ -1,5 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { SoundProvider } from './context/SoundContext';
 import { SmoothScroll } from './components/layout/SmoothScroll';
@@ -30,6 +32,9 @@ const NotesPage = lazy(() =>
 );
 const CvPage = lazy(() =>
   import('./pages/CvPage').then((m) => ({ default: m.CvPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
 const RouteLoadingFallback: React.FC = () => (
@@ -99,6 +104,7 @@ export const App: React.FC = () => {
                     />
                     <Route path="/notes" element={<NotesPage />} />
                     <Route path="/cv" element={<CvPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </Suspense>
               </main>
@@ -124,6 +130,10 @@ export const App: React.FC = () => {
 
               {/* Floating [MI] ASSISTANT Pill */}
               <AssistantPill onOpenTerminal={openAssistant} />
+
+              {/* Vercel Web Analytics & Speed Insights */}
+              <Analytics />
+              <SpeedInsights />
             </div>
           </SmoothScroll>
         </BrowserRouter>
