@@ -19,6 +19,70 @@ export interface ProjectBlueprint {
 }
 
 export const projectBlueprints: Record<string, ProjectBlueprint> = {
+  'padinadi-seo-web-optimization': {
+    topologyTitle: 'PADINADI AERP — EDGE CACHING, CODE SPLITTING & API RELIABILITY PIPELINE',
+    nodes: [
+      {
+        id: 'nginx-edge',
+        label: 'NGINX_EDGE_CACHE',
+        role: 'Gzip Compression, Security Headers & Cache Tiers',
+        ipOrMetric: 'index.html no-cache • /assets/ 1y',
+        vlanOrLayer: 'Edge HTTP / Cloud Run',
+        detailsEn: 'Serves index.html with no-cache, enforces 1-year immutable caching on Vite hashed chunks, enables gzip_proxied any, and injects X-Robots-Tag: noindex on staging.',
+        detailsId: 'Melayani index.html no-cache, cache immutable 1 tahun untuk chunk Vite, mengaktifkan gzip_proxied any, dan memasang header X-Robots-Tag: noindex pada staging.',
+      },
+      {
+        id: 'vite-frontend',
+        label: 'VITE_SPLIT_FRONTEND',
+        role: '35+ Lazy Routes + On-Demand jsPDF & Maps',
+        ipOrMetric: '79.82 KB Gzip (-78.4%)',
+        vlanOrLayer: 'Presentation Tier • LCP/CLS',
+        detailsEn: 'Isolates vendor-pdf and vendor-maps from initial load, wraps routes with lazyWithRetry + ChunkErrorBoundary, and locks 16.55 KB WebP Retina logo dimensions (CLS 0.0004).',
+        detailsId: 'Memisahkan vendor-pdf dan vendor-maps dari initial load, melindungi rute dengan lazyWithRetry + ChunkErrorBoundary, serta mengunci dimensi logo WebP 16,55 KB (CLS 0,0004).',
+      },
+      {
+        id: 'express-api',
+        label: 'EXPRESS_PG_API',
+        role: 'Bounded Retries, /ready Probe & SIGTERM Drain',
+        ipOrMetric: '7 Chaos Modes • 0 Crashes',
+        vlanOrLayer: 'API Tier • Express 4 + PG 15',
+        detailsEn: 'Separates /health liveness (200) from DB-aware /ready (503), drains in-flight SQL during SIGTERM shutdown (<8.5s), and enforces Joi fail-fast env validation at boot.',
+        detailsId: 'Memisahkan /health (200) dari /ready berbasis DB (503), menuntaskan SQL in-flight saat SIGTERM (<8,5 detik), dan menjalankan validasi konfigurasi Joi fail-fast saat boot.',
+      },
+      {
+        id: 'sentry-obs',
+        label: 'SENTRY_PII_SCRUB',
+        role: 'Git SHA Release Monitoring & Redaction',
+        ipOrMetric: '30/30 Jest • 13/13 E2E',
+        vlanOrLayer: 'Observability • Sentry v11',
+        detailsEn: 'Scrubs request.data, headers, cookies, user identifiers, and DSN credentials before dispatching 5xx events to Sentry v11.',
+        detailsId: 'Menyaring request.data, header, cookie, identitas pengguna, dan kredensial DSN sebelum mengirimkan event error 5xx ke Sentry v11.',
+      },
+    ],
+    configSnippet: {
+      filename: 'nginx-padinadi-cache.conf',
+      language: 'Nginx',
+      code: `# Padinadi AERP Cloud Run Nginx Compression & Cache Hierarchy
+gzip on;
+gzip_proxied any;
+gzip_comp_level 6;
+gzip_types text/plain text/css application/javascript application/json image/svg+xml application/manifest+json;
+
+location = /index.html {
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+}
+
+location /assets/ {
+    expires 1y;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+}
+
+location ~* ^/(logo\\.webp|favicon\\.png|og-image\\.png)$ {
+    expires 1d;
+    add_header Cache-Control "public, max-age=86400";
+}`,
+    },
+  },
   'dual-isp-redundant-network': {
     topologyTitle: 'AN-NAHL DUAL-WAN RECURSIVE FAILOVER & PCQ TOPOLOGY',
     nodes: [

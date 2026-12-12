@@ -107,10 +107,16 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
         'Menggabungkan Teknik Komputer ITS, pengalaman magang FortiGate & Wazuh SIEM, implementasi jaringan Dual-ISP (<2.5 detik failover), serta pengalaman mengajar 500+ peserta—Ihsan siap langsung berkontribusi secara operasional maupun dokumentasi.'
       );
     }
+    if (q.includes('padinadi') || q.includes('seo') || q.includes('cwv') || q.includes('optimization') || q.includes('lighthouse') || q.includes('sentry') || q.includes('cloud run')) {
+      return tx(
+        'At Padinadi (AERP DevSprint), Ihsan cut initial JS bundle by -78.4% (369.2 KB -> 79.82 KB gzip), lifted Lighthouse SEO (50->100) and A11y (82->100) with 87/100 Performance & 0ms TBT, tuned Nginx caching on Cloud Run, and chaos-hardened the Express/PostgreSQL API across 7 failure modes with Sentry v11 PII scrubbing (13/13 Playwright & 30/30 Jest passing).',
+        'Di Padinadi (AERP DevSprint), Ihsan memangkas initial JS bundle -78,4% (369,2 KB -> 79,82 KB gzip), menaikkan Lighthouse SEO (50->100) & Aksesibilitas (82->100) dengan Perf 87/100 & 0ms TBT, mengoptimalkan cache Nginx di Cloud Run, serta memperkuat API Express/PostgreSQL pada 7 skenario chaos + Sentry v11 PII scrubbing (13/13 Playwright & 30/30 Jest lulus).'
+      );
+    }
     if (q.includes('project') || q.includes('proyek') || q.includes('lomba') || q.includes('ctf')) {
       return tx(
-        'Key highlights: An-Nahl Dual-ISP Failover + PCQ QoS (99.98% SLA), PT Adhi Tekno FortiGate + Wazuh SIEM pipeline, Rank 6 Compfest CTF UI, ITFEST IPB 5th Finalist, and NETCOMP UGM Finalist.',
-        'Sorotan utama: Infrastruktur Dual-ISP + PCQ QoS (SLA 99.98%), implementasi FortiGate + Wazuh SIEM di PT Adhi Tekno Solusindo, Rank 6 Compfest CTF UI, Finalis 5 ITFEST IPB, dan Finalis NETCOMP UGM.'
+        'Key highlights: Padinadi AERP SEO & Web Optimization (-78.4% JS bundle, 100/100 SEO/A11y, chaos-tested API), An-Nahl Dual-ISP Failover + PCQ QoS (99.98% SLA), PT Adhi Tekno FortiGate + Wazuh SIEM pipeline, and Rank 6 Compfest CTF UI.',
+        'Sorotan utama: Optimasi SEO & Web Padinadi AERP (-78,4% bundle JS, SEO/A11y 100/100, API teruji chaos), Infrastruktur Dual-ISP + PCQ QoS (SLA 99,98%), FortiGate + Wazuh SIEM di PT Adhi Tekno Solusindo, serta Rank 6 Compfest CTF UI.'
       );
     }
     if (q.includes('contact') || q.includes('hubungi') || q.includes('email') || q.includes('wa') || q.includes('linkedin')) {

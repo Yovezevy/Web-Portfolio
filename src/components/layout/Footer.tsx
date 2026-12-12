@@ -139,6 +139,11 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-xs text-[#8a8a86]">
               <li>
+                <Link to="/project/padinadi-seo-web-optimization" className="hover:text-[#f2f2ee] transition-colors">
+                  Padinadi SEO &amp; CWV
+                </Link>
+              </li>
+              <li>
                 <Link to="/project/dual-isp-redundant-network" className="hover:text-[#f2f2ee] transition-colors">
                   Dual-ISP Campus
                 </Link>

@@ -5,6 +5,77 @@ import type { Project } from './types';
  */
 export const projectsData: Project[] = [
   {
+    id: "padinadi-seo-web-optimization",
+    title: "Padinadi AERP — Full-Stack SEO, CWV & Backend Reliability",
+    category: "Web Development",
+    year: "2026",
+    role: "SEO & Web Optimization Intern",
+    description: "4-week performance, technical SEO, and backend reliability sprint on Padinadi's ERP platform: -78.4% JS bundle, 100/100 Lighthouse SEO & A11y, 7 chaos-tested failure modes, and PII-scrubbed Sentry v11.",
+    longDescription: "Executed a 4-week full-stack SEO & Web Optimization DevSprint for Padinadi (Belanja Giling Management System / AERP) running on Vite 5 + React 18, Express 4, PostgreSQL 15, and Google Cloud Run (asia-southeast1). Audited 14 staging pages and profiled 6 heavy components in Week 1, lifted Lighthouse SEO (50 to 100) and Accessibility (82 to 100) with GSC/Trends tracking in Week 2, cut initial JS payload by -78.4% (369.20 KB to 79.82 KB gzip) with 13/13 Playwright specs intact in Week 3, and chaos-hardened the Express/PostgreSQL API with Joi validation, SIGTERM graceful draining, and PII-scrubbed Sentry v11 (30/30 Jest suites passing) in Week 4.",
+    tags: ["Technical SEO", "Core Web Vitals", "Vite 5 & React 18", "Nginx Caching", "Google Cloud Run", "Express & PostgreSQL", "Sentry v11", "Playwright E2E"],
+    metrics: [
+      { label: "Initial JS Gzip", value: "-78.4% (79.8 KB)" },
+      { label: "SEO & A11y", value: "100 / 100" },
+      { label: "Lighthouse Perf", value: "87/100 · 0ms TBT" },
+      { label: "Chaos & Tests", value: "7 Modes · 43 Tests" }
+    ],
+    githubUrl: "https://github.com/Yovezevy",
+    featured: true,
+    caseStudy: {
+      client: "Padinadi — Belanja Giling Management System (AERP)",
+      timeline: "November — December 2026 (4-Week DevSprint)",
+      challenge: {
+        title: "Monolithic JS Bundle, Weak Crawl Hygiene & Fragile API Error Paths",
+        description: "Baseline Slow 4G staging audits exposed a monolithic 1,450 KB JS bundle (369.20 KB gzip), heavy un-split dependencies (jsPDF, html2canvas, Google Maps), severe layout shift on form/inventory pages (CLS 0.25–0.46), Lighthouse SEO at 50/100, and unhardened backend failure paths where database disconnects crashed the Node.js process.",
+        points: [
+          "Initial bundle forced 3.15–4.84s Slow 4G LCP across 14 staging routes, with MapArea (1,070.85 ms) and FinanceDashboard (785.01 ms, 310.74 ms Long Task) blocking the main thread.",
+          "Missing meta description, canonical URL, valid robots.txt, and X-Robots-Tag headers exposed staging routes while holding Lighthouse SEO at 50/100.",
+          "Backend pool.on('error') triggered process.exit(-1), lacked readiness separation and graceful SIGTERM shutdown, and logged raw req.body payloads."
+        ]
+      },
+      solution: {
+        title: "ROI-Driven Code Splitting, Technical SEO 100/100 & Chaos-Verified API Resilience",
+        description: "Systematically resolved bottlenecks from Week 1 performance mapping through Week 4 backend reliability handover without breaking existing Playwright regression or Docker workflows.",
+        points: [
+          "Split 35+ routes with React.lazy(), Rollup manualChunks, lazyWithRetry + ChunkErrorBoundary, and on-demand async imports for jsPDF & Google Maps (0 KB loaded at /login).",
+          "Converted 124.9 KB PNG logo to 16.55 KB 2x Retina WebP (-86.7%) with locked dimensions & high fetchpriority, plus Nginx Gzip (gzip_proxied any) and 3-tier cache headers.",
+          "Delivered Lighthouse SEO 100/100, A11y 100/100 (WCAG AA 5.8:1 contrast, 48px targets), dynamic usePageTitle across 10 routes, 1200x630 Open Graph metadata, and GSC/Google Trends SOPs.",
+          "Engineered queryWithRetry bounded backoff, /health vs /ready DB probes, SIGTERM graceful SQL draining (<8.5s clean exit), Joi boot config validation with DSN redaction, and Sentry v11 PII scrubbing."
+        ]
+      },
+      architecture: {
+        summary: "Cloud Run edge Nginx delivery feeding code-split React 18 bundles and a chaos-tested Express 4 / PostgreSQL 15 API with PII-scrubbed Sentry telemetry.",
+        nodes: [
+          { name: "NGINX_EDGE_CACHE", role: "Gzip Compression, X-Robots-Tag & Cache Tiers", type: "Reverse Proxy", status: "Active • gzip_proxied any" },
+          { name: "VITE_REACT_CHUNKS", role: "Code-Split SPA (79.82 KB Initial Gzip)", type: "Vite 5 + React 18", status: "Active • lazyWithRetry" },
+          { name: "EXPRESS_API_CORE", role: "Graceful SIGTERM, Joi Boot & queryWithRetry", type: "Cloud Run Node PID 1", status: "Active • /health + /ready" },
+          { name: "POSTGRES_15_POOL", role: "Fail-Safe Connection Pool (15s Timeout)", type: "PostgreSQL 15", status: "Chaos Verified • 0 Crashes" },
+          { name: "SENTRY_PII_SCRUBBER", role: "Git SHA Releases & Secret Redaction", type: "Sentry v11 SDK", status: "Active • 30/30 Jest Pass" }
+        ],
+        flow: [
+          "Nginx serves non-cached index.html (X-Robots-Tag guarded on staging) and immutable 1-year /assets/ chunks with full Gzip",
+          "Browser loads 79.82 KB initial JS + preloaded 16.55 KB WebP logo, achieving 87/100 Perf, 0 ms TBT, and 0.0004 CLS on /login",
+          "Heavy modules (vendor-pdf 238.6 KB, vendor-maps 33.9 KB) load strictly on-demand; ChunkErrorBoundary auto-recovers stale post-deploy chunks",
+          "Express validates all environment DSNs/secrets at boot via Joi fail-fast checks, exposing /health (200) separately from DB-aware /ready (503)",
+          "Transient DB errors retry cleanly with bounded backoff, while 5xx errors strip req.body/headers/cookies/users before shipping to Sentry v11"
+        ]
+      },
+      keyResults: [
+        "Initial JS gzipped payload slashed by -78.4% (369.20 KB to 79.82 KB); logo compressed -86.7% (124.9 KB PNG to 16.55 KB WebP).",
+        "Lighthouse median scores upgraded to Performance 87/100 (0 ms TBT, 0.0004 CLS), Accessibility 100/100, and SEO 100/100.",
+        "43/43 automated checks passing across suites: 13/13 Playwright E2E specs and 30/30 Jest reliability & PII-scrubbing tests.",
+        "Measured Cloud Run cold starts (~7.5s cold vs 123ms warm; -39.6% local boot via direct node PID 1) and delivered a costed mitigation proposal."
+      ],
+      specifications: [
+        { label: "STACK & RUNTIME", value: "Vite 5, React 18, Express 4, PostgreSQL 15, Docker, Google Cloud Run (asia-southeast1)" },
+        { label: "BUNDLE REDUCTION", value: "1,450 KB raw / 369.20 KB gzip -> 268.06 KB raw / 79.82 KB gzip (-78.4%)" },
+        { label: "LIGHTHOUSE SCORES", value: "Perf 87/100 • A11y 100/100 • SEO 100/100 • TBT 0 ms • CLS 0.0004" },
+        { label: "BACKEND RESILIENCE", value: "7 Chaos Failure Modes, Bounded Retries, SIGTERM Graceful Draining, Joi Boot Guard" },
+        { label: "OBSERVABILITY & E2E", value: "@sentry/node v11 (100% PII Scrubbed), 30/30 Jest Tests, 13/13 Playwright Specs" }
+      ]
+    }
+  },
+  {
     id: "dual-isp-redundant-network",
     title: "Dual-ISP Redundancy & Campus Wi-Fi Infrastructure",
     category: "Network Engineering",
